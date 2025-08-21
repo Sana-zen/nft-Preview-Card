@@ -24,7 +24,7 @@ Users should be able to:
 
 ### Screenshot
 
-[Screenshot of NFT Preview Card](images/sc.png) 
+![Screenshot of NFT Preview Card](images/sc.png) 
 
 ### Links
 
