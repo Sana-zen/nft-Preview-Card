@@ -1,0 +1,172 @@
+/* outfit font family  */
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap");
+
+:root {
+  /* Primary colors*/
+  --Cyan-400: hsl(178, 100%, 50%);
+  --Cyan-bg: hsla(178, 100%, 50%, 0.3);
+  --Blue-500: hsl(215, 51%, 70%);
+
+  /* Neutral colors*/
+
+  --Blue-950-main-bg: hsl(217, 54%, 11%);
+  --Blue-900-card-bg: hsl(216, 50%, 16%);
+  --Blue-800-line: hsl(215, 32%, 27%);
+  --White: hsl(0, 0%, 100%);
+
+  /* font sizes  */
+  --fs-large: 1.5rem;
+  --fs-mid: 1.3rem;
+  --fs-para: 1.15rem;
+
+  /* font weights  */
+  --fw-300: 300;
+  --fw-400: 400;
+  --fw-600: 600;
+}
+
+/* global reset  */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Outfit", sans-serif;
+  height: 100vh;
+  background-color: var(--Blue-950-main-bg);
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-para);
+}
+
+.card {
+  margin-block: 3rem;
+  height: auto;
+  width: min(90%, 23.4375rem);
+  display: grid;
+  gap: 1rem;
+  color: var(--White);
+  padding: 1.5rem;
+  background-color: var(--Blue-900-card-bg);
+  border-radius: 1.2rem;
+}
+
+.card__image img {
+  width: 100%;
+  display: block;
+}
+
+.card__image {
+  position: relative;
+  border-radius: 0.8rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card__view {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  background-color: var(--Cyan-bg);
+  inset: 0;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.card__view img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3rem;
+  height: 3rem;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+}
+
+.card__image:hover .card__view,
+.card__image:hover .card__view img {
+  opacity: 1;
+}
+
+.card__title {
+  font-size: var(--fs-large);
+  font-weight: var(--fw-600);
+}
+
+.card__title:hover,
+.card__creator-name:hover {
+  color: var(--Cyan-400);
+  cursor: pointer;
+  text-shadow: 1px 1px 2px #333;
+}
+
+.card__description {
+  font-weight: var(--fw-300);
+  color: var(--Blue-500);
+  line-height: 1.5;
+}
+
+.card__details {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--Blue-800-line);
+}
+
+.card__price::before {
+  content: url(images/icon-ethereum.svg);
+  margin-right: 0.3rem;
+  vertical-align: middle;
+}
+
+.card__price {
+  color: var(--Cyan-400);
+  font-weight: var(--fw-600);
+}
+
+.card__time::before {
+  content: url(images/icon-clock.svg);
+  margin-right: 0.5rem;
+  vertical-align: middle;
+}
+
+.card__time {
+  font-weight: var(--fw-300);
+  color: var(--Blue-500);
+}
+
+.card__creator {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.card__creator-avatar {
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--White);
+}
+
+.card__creator-caption {
+  color: var(--Blue-500);
+  font-weight: var(--fw-300);
+}
+
+.card__creator-name {
+  color: var(--White);
+}
+
+.attribution {
+  font-size: 1rem;
+  color: var(--White);
+}
+
+.attribution a {
+  color: var(--Cyan-400);
+}
